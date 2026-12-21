@@ -1,6 +1,8 @@
 # Campus Computer Lab Help Desk
 **CS-117 · Introduction to ICT · 2K26-CS16** &nbsp; [Two-page PDF](report.pdf)
 
+**GitHub repository** · [https://github.com/AliHaider1-png/Campus-Help-Desk](https://github.com/AliHaider1-png/Campus-Help-Desk)
+
 ## 1. Design
 
 Students can jump straight to the reporting instructions or check what to include for a hardware, software or network fault. A sample printer incident shows the device ID, lab, time and symptom. The email template opens locally and uses a fictional address. A separate stylesheet keeps the layout consistent across screen sizes.
