@@ -5,60 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Help Desk</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
 </head>
-<body>
+<body id="home">
 <header>
-    <h2>Campus Help Desk</h2>
+    <a class="brand" href="#home">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 17v-2a13 13 0 0 1 26 0v7q0 6-7 6h-6M3 15h5v9H5q-2 0-2-2zm26 0h-5v9h4"
+                  fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        Campus Help Desk
+    </a>
     <nav>
         <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#report">Report Issue</a>
+        <a href="#services">Common issues</a>
+        <a href="#report">Report an issue</a>
     </nav>
 </header>
 <main>
-    <section class="hero" id="home">
-        <h1>How can we help you?</h1>
-        <p>Your campus computer lab support center for hardware,
-        software and network problems.</p>
-        <a href="#report" class="btn">Report a Problem</a>
+    <section class="hero">
+        <div>
+            <h1>How can we help you?</h1>
+            <p>Get help with equipment, software and Wi-Fi in the campus computer labs.</p>
+            <a href="#report" class="btn">Report a problem &nbsp; &darr;</a>
+        </div>
+        <svg class="computer" viewBox="0 0 340 210" fill="none" stroke-width="4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="169" cy="190" rx="150" ry="10" fill="#092c49" opacity=".5"/>
+            <path d="M122 140h51l6 36h-63z" fill="#9fbdd2"/>
+            <path d="M100 180h95" stroke="#d6e7fa" stroke-width="9"/>
+            <rect x="30" y="25" width="235" height="128" rx="12" fill="#d6e7fa"/>
+            <rect x="39" y="34" width="217" height="98" rx="5" fill="#092941"/>
+            <circle cx="147" cy="142" r="4" fill="#507b9c"/>
+            <path d="m64 65 12 10-12 10m24 0h22" stroke="#5eead4"/>
+            <path d="M65 105h66m14 0h21" stroke="#6b92b6"/>
+            <path d="M214 14h81q15 0 15 15v43q0 15-15 15h-41l-25 21V87h-15q-15 0-15-15V29q0-15 15-15Z" fill="#5eead4" stroke="#104562"/>
+            <path d="m234 50 13 13 27-28" stroke="#0a3f50" stroke-width="7"/>
+            <path d="M237 186h41v-51h-41zM278 144h6q22 0 11 19-4 6-17 6" fill="#287b98" stroke="#85cec9"/>
+            <path d="M249 155h16" stroke="#cbffef"/>
+        </svg>
     </section>
     <section id="services">
-        <h2>Common Issues</h2>
+        <h2>Common issues</h2>
         <div class="cards">
             <div class="card">
                 <span>01</span>
-                <h3>Hardware Problems</h3>
-                <p>Faulty keyboards, monitors, printers and computers.</p>
+                <h3>Hardware</h3>
+                <p>Tell us which part stopped working, such as a keyboard, screen or printer.</p>
             </div>
             <div class="card">
                 <span>02</span>
-                <h3>Software Problems</h3>
-                <p>Application errors, installation and system issues.</p>
+                <h3>Software</h3>
+                <p>Name the app and include the exact error message if you see one.</p>
             </div>
             <div class="card">
                 <span>03</span>
-                <h3>Network Problems</h3>
-                <p>Internet connectivity and Wi-Fi problems.</p>
+                <h3>Network</h3>
+                <p>Say whether you used Wi-Fi or a cable and if nearby computers can connect.</p>
             </div>
         </div>
     </section>
     <section id="report">
-        <h2>How to Report a Problem</h2>
+        <h2>How to report a problem</h2>
         <ol>
-            <li>Identify the device ID and laboratory name.</li>
-            <li>Describe the problem clearly.</li>
-            <li>Mention when the problem occurred.</li>
-            <li>Email the details to helpdesk@example.com.</li>
-            <li>Wait for a response from the support team.</li>
+            <li>Find the device ID on its label and note the lab name.</li>
+            <li>Describe what you tried, what happened and when.</li>
+            <li>Show the report to the lab assistant or prepare an email using the template below.</li>
         </ol>
-        <p><strong>Example:</strong> D203, Lab A, Printer is not
-        printing documents.</p>
-        <p>Never share your password when reporting an issue.</p>
-        <a href="mailto:helpdesk@example.com" class="btn">Contact Help Desk</a>
+        <blockquote>Lab A, printer D203. At 10:15 am I sent a test page. The printer displayed
+        &ldquo;Paper jam&rdquo; and nothing printed.</blockquote>
+        <p>Leave out passwords and personal information.</p>
+        <a href="mailto:helpdesk@example.com?subject=Lab%20issue%20-%20device%20ID&amp;body=Lab%20and%20device%20ID%3A%20%0D%0ATime%3A%20%0D%0AWhat%20I%20tried%3A%20%0D%0AWhat%20happened%3A%20" class="btn">Open email template &nbsp; &nearr;</a>
+        <p class="note">This demo uses helpdesk@example.com. Replace it with your campus support address before sending.</p>
     </section>
 </main>
 <footer>
-    <p>© 2026 Campus Help Desk | CS-117 ICT Lab</p>
+    <p>Campus Help Desk &nbsp; &middot; &nbsp; CS-117 ICT Lab</p>
 </footer>
 </body>
 </html>

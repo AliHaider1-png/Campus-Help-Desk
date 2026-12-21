@@ -7,7 +7,7 @@ html{
     scroll-behavior:smooth;
 }
 body{
-    font-family:Arial,sans-serif;
+    font-family:"Segoe UI",Arial,sans-serif;
     background:#f1f5f9;
     color:#192d45;
     line-height:1.6;
@@ -18,14 +18,24 @@ header{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 8%;
+    padding:18px max(6%, (100% - 1120px) / 2);
     flex-wrap:wrap;
     gap:15px;
 }
-nav a{
+.brand, nav{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:clamp(12px,3vw,32px);
+}
+.brand{
+    font-size:21px;
+    font-weight:bold;
+    gap:12px;
+}
+header a{
     color:white;
     text-decoration:none;
-    margin-right:20px;
 }
 nav a:hover{
     color:#5eead4;
@@ -33,16 +43,26 @@ nav a:hover{
 .hero{
     background:linear-gradient(120deg,#102a43,#075985);
     color:white;
-    text-align:center;
-    padding:80px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:48px max(6%, (100% - 1120px) / 2);
+}
+.computer{
+    width:32%;
+    max-width:340px;
 }
 .hero h1{
-    font-size:clamp(32px,5vw,54px);
+    font-size:clamp(32px,4.5vw,56px);
+    line-height:1.12;
+    letter-spacing:-.035em;
     margin-bottom:15px;
 }
 .hero p{
     font-size:18px;
-    margin-bottom:25px;
+    max-width:460px;
+    margin-bottom:10px;
+    color:#e3f1ff;
 }
 .btn{
     display:inline-block;
@@ -57,13 +77,16 @@ nav a:hover{
 .btn:hover{
     background:#2dd4bf;
 }
+#services, #report{
+    width:min(88%,1120px);
+    margin:0 auto;
+}
 #services{
-    padding:45px 8%;
+    padding:32px 0;
 }
 #services h2{
-    text-align:center;
-    margin-bottom:25px;
-    font-size:30px;
+    margin-bottom:16px;
+    font-size:26px;
 }
 .cards{
     display:flex;
@@ -73,7 +96,7 @@ nav a:hover{
 .card{
     flex:1 1 230px;
     background:white;
-    padding:30px;
+    padding:21px 24px 24px;
     border-radius:12px;
     box-shadow:0 4px 15px #0000000d;
     border-top:4px solid #0d9488;
@@ -81,18 +104,20 @@ nav a:hover{
 .card span{
     color:#0f766e;
     font-weight:bold;
-    font-size:24px;
+    font-size:15px;
+    margin-right:8px;
 }
 .card h3{
-    margin:12px 0;
+    display:inline-block;
+    margin-bottom:8px;
 }
 .card p{
     color:#526579;
 }
 #report{
     background:white;
-    margin:0 8% 45px;
-    padding:35px;
+    margin-bottom:40px;
+    padding:clamp(20px,4vw,38px);
     border-radius:12px;
 }
 ol{
@@ -101,8 +126,27 @@ ol{
 li{
     margin-bottom:10px;
 }
-#report p{
-    margin:12px 0;
+blockquote{
+    max-width:690px;
+    padding:12px 20px;
+    margin:18px 0;
+    border-left:4px solid #0d9488;
+    background:#effbf9;
+}
+.note{
+    margin-top:10px;
+    font-size:14px;
+    color:#526579;
+    overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+    .computer{display:none}
+    nav{font-size:14px}
+    .cards{gap:14px}
+    .hero{padding-block:36px}
+}
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
 }
 footer{
     background:#102a43;

@@ -14,14 +14,14 @@ problems. An external stylesheet improves maintainability.
 
 ### HTTP 200 OK
 
-![Successful Request](screenshots/200.png)
+![Successful Request](screenshots/network200.jpg)
 
 The server successfully received the request and returned
 the requested resource.
 
 ### HTTP 404 Not Found
 
-![Missing Resource](screenshots/404.png)
+![Missing Resource](screenshots/network404.jpg)
 
 I intentionally requested a nonexistent file named
 missing.png. The server returned a 404 response because
