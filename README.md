@@ -1,5 +1,7 @@
 # Campus Help Desk
 
+**[Live website](https://alihaider1-png.github.io/Campus-Help-Desk/)** · [GitHub repository](https://github.com/AliHaider1-png/Campus-Help-Desk)
+
 CS-117 Introduction to ICT · Class 2K26-CS16
 
 Students can prepare a lab incident report. Staff can look up devices in SQLite and estimate the time and space needed for a backup. All records are fictional.

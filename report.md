@@ -1,7 +1,8 @@
 # Campus Computer Lab Help Desk
 
-**CS-117 · Introduction to ICT · 2K26-CS16**  
-[GitHub repository](https://github.com/AliHaider1-png/Campus-Help-Desk) · [PDF with screenshot appendix](report.pdf)
+**[Live website](https://alihaider1-png.github.io/Campus-Help-Desk/)** · [GitHub repository](https://github.com/AliHaider1-png/Campus-Help-Desk) · [PDF with screenshot appendix](report.pdf)
+
+**CS-117 · Introduction to ICT · 2K26-CS16**
 
 ## 1. Design
 
