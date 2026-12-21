@@ -1,27 +1,25 @@
 # Campus Computer Lab Help Desk
-**CS-117 · Introduction to ICT · 2K26-CS16** &nbsp; [Two-page PDF](report.pdf)
 
-**GitHub repository** · [https://github.com/AliHaider1-png/Campus-Help-Desk](https://github.com/AliHaider1-png/Campus-Help-Desk)
+**CS-117 · Introduction to ICT · 2K26-CS16**  
+[GitHub repository](https://github.com/AliHaider1-png/Campus-Help-Desk) · [PDF with screenshot appendix](report.pdf)
 
 ## 1. Design
 
-Students can jump straight to the reporting instructions or check what to include for a hardware, software or network fault. A sample printer incident shows the device ID, lab, time and symptom. The email template opens locally and uses a fictional address. A separate stylesheet keeps the layout consistent across screen sizes.
+The **Lab After Hours** screen from [Google Stitch](https://stitch.google.com/projects/14031724615602139841) uses mint on midnight blue to draw attention to **Report a problem**. Four checklists cover Wi-Fi, display, printing and login. Selecting a checklist carries the category into the form, so students only need to add the device ID, room, time and symptoms. My reports keeps summaries in the current tab for an in-person handoff. The static page sends no tickets.
 
 ## 2. HTTP requests
 
-Chrome's Network panel recorded both requests at `http://localhost:8000/`. Select either screenshot to enlarge it.
-
-| 200 OK · Home page and stylesheet | 404 Not Found · Deliberate test |
+| Successful request | Deliberate missing file |
 | --- | --- |
-| [![Chrome Network shows 200 for localhost and style.css](screenshots/network200.jpg)](screenshots/network200.jpg) | [![Chrome Network shows 404 for missing.png](screenshots/network404.jpg)](screenshots/network404.jpg) |
+| [![Network panel shows 200 for the original page and stylesheet](screenshots/network200.jpg)](screenshots/network200.jpg) | [![Network panel shows 404 for missing.png](screenshots/network404.jpg)](screenshots/network404.jpg) |
 
-The server returned the page and its CSS. Requesting `/missing.png` deliberately produced a 404 because that file was absent. The HTTP response itself shows that the server was reachable. A stopped server would give no HTTP status.
+Chrome recorded these requests at `http://localhost:8000/` during the original server test. The page and stylesheet returned **200 OK**. Requesting the absent `/missing.png` returned **404**. That status proves the server received the request and replied. A stopped server could not send an HTTP response. A [repeat check of the final design](screenshots/requests.jpg) returned 200 for all 12 required files and 404 only for the deliberately missing file.
 
 ## 3. Device records
 
-Trimming the spaces around D202's type and standardizing capitalization changed ` desktop ` to `Desktop`, `active` to `Active`, `printer` to `Printer` and `LAPTOP` to `Laptop`. Both D203 rows described the same Lab A printer. The complete row supplied the missing **Repair** status, so only one record was kept. The seven input rows became six devices, with `device_id` as the SQLite primary key.
+The raw CSV has seven rows. Trimming the spaces around D202’s type and standardizing case produced Desktop and Active for D202, Laptop for D204 and Printer for both D203 entries. Both D203 rows refer to the same printer in Lab A. The complete record supplied the missing Repair value, so keeping it once avoided counting it twice. The six cleaned rows match SQLite, where `device_id` is the primary key.
 
-| Staff question | Result from [queries.sql](queries.sql) |
+| Staff question | [SQL result](queries.sql) |
 | --- | --- |
 | Which devices need repair? | D203, Printer, Lab A and D206, Desktop, Bilal |
 | How many devices have each status? | 3 Active, 2 Repair, 1 Spare |
@@ -29,31 +27,59 @@ Trimming the spaces around D202's type and standardizing capitalization changed 
 
 ## 4. Backup estimator tests
 
-The loop sums valid file sizes. Storage in MB equals GB × 1024. Time in seconds equals total MB × 8 ÷ Mbps. The `feature/backup-copies` branch rounds available MB ÷ total MB down to whole copies. Time and remaining space refer to one backup.
+The loop adds positive file sizes. Storage in MB equals GB × 1024. Transfer time for one copy equals total MB × 8 ÷ Mbps. Floor division gives the number of complete copies. Following the [review on pull request 1](https://github.com/AliHaider1-png/Campus-Help-Desk/pull/1#issuecomment-7911372602), the program also subtracts the size of all complete copies from available space.
 
-| Input in MB, GB and Mbps | Prediction before running | Observed result |
+| Files in MB, storage and speed | Prediction before testing | Actual result |
 | --- | --- | --- |
-| 3 files of 100, 150, 250 · 1 GB · 20 Mbps | 500 MB, 200 s, fits twice | 500 MB, 200 s, 524 MB free, 2 copies |
-| 2 files of -5 then 64, 96 · 0.25 GB · 8 Mbps | Retry file 1, then 160 MB in 160 s | Rejected -5, 160 MB, 160 s, 96 MB free, 1 copy |
-| 1 file of 600 · 0.5 GB · 40 Mbps | 120 s, short by 88 MB | 600 MB, 120 s, 88 MB short, 0 copies |
-| 2 files of 0.1, 1023.9 · 1 GB · 32 Mbps | Exactly 1024 MB in 256 s | 1024 MB, 256 s, 0 MB free, 1 copy |
+| 3 files of 100, 150, 250 · 1 GB · 20 Mbps | 500 MB in 200 s, two copies fit | 500 MB in 200 s, 524 MB free after one and 24 MB after two |
+| 2 files of −5 then 64, 96 · 0.25 GB · 8 Mbps | Retry the first file, then 160 MB in 160 s | Rejected −5, 160 MB in 160 s, one copy with 96 MB free |
+| 1 file of 600 · 0.5 GB · 40 Mbps | 120 s, short by 88 MB | 600 MB in 120 s, zero copies fit, 88 MB short |
+| 2 files of 0.1, 1023.9 · 1 GB · 32 Mbps | Exactly 1024 MB in 256 s | 1024 MB in 256 s, one copy with 0 MB free |
 
 ## 5. Cloud and virtual machine plan
 
-- **Local.** Keep the live SQLite database and raw CSV on the staff computer for offline use. Close the database before copying it.
-- **Cloud.** Use an approved Google Drive account (SaaS) for dated backups. GitHub (SaaS) holds the lab code and fictional examples only.
-- **Virtual machine.** Use a local Linux guest with a clean snapshot and mock files to try commands. Neither the guest nor the staff PC needs a hosted service.
+- Keep the original CSV and live database on the staff PC for offline use. Back up a closed database or use SQLite’s backup function.
+- Store dated backups in approved Google Drive storage (SaaS). Use GitHub (SaaS) for code and fictional examples. Google Stitch (SaaS) supplied the design.
+- Run Linux tools on mock files inside a local virtual machine. Disable shared folders and take a clean snapshot. The staff PC and local VM need no hosted service.
 
-**Offline sharing exercise.** In the approved drive, keep general access restricted. Give one lab account Viewer access to `devices_clean.csv`. Confirm it opens without edit rights. Remove that account and verify it can no longer reopen the file. This is a walkthrough only.
+**Offline sharing walkthrough** — Keep general access restricted. Grant one approved account Viewer access to `devices_clean.csv`. Verify read-only access. Remove the account and verify that reopening the file fails. No live permissions changed. A local restore test recovered all six devices.
 
 | Risk | Control |
 | --- | --- |
-| Unintended access to records | Restrict sharing to named accounts and review access. |
-| A damaged database replaces a good backup | Keep dated versions and test a restore. |
-| A Linux command changes host files | Disable shared folders and use a disposable guest. |
+| Unintended access | Share only with named accounts and revoke access after review. |
+| A corrupt backup replaces a good one | Keep dated versions and test a restore. |
+| Linux commands affect the host | Disable shared folders and revert the guest to its snapshot. |
 
 ## 6. Problem, fix and improvement
 
-The original database opened but contained no tables. Importing the clean CSV into a new `devices` table fixed the queries. All six rows matched the CSV. A future import check could flag conflicting statuses for staff review before saving.
+The original database opened but contained no tables. Importing the cleaned CSV into a new devices table fixed the queries. The import script now flags conflicting values. A future version could show the lab assistant which source lines need review.
 
-The [README](README.md) includes the optional connection diagnosis and demonstration exercises.
+## Screenshot appendix
+
+[Full-size evidence in the PDF](report.pdf) · [Original images](screenshots/)
+
+<details>
+<summary>View the design, browser tests, database, Python output, Git history and recovery check</summary>
+
+![Google Stitch design alternatives](screenshots/stitch.jpg)
+![Final site](screenshots/homepage.jpg)
+
+| Phone layout | Completed form |
+| --- | --- |
+| ![Mobile page](screenshots/mobile.jpg) | ![Mobile input](screenshots/mobile-form.jpg) |
+
+![Printing checklist](screenshots/checklist.jpg)
+![Report form](screenshots/form-filled.jpg)
+![Prepared report](screenshots/report-ready.jpg)
+![HTTP responses for the final files](screenshots/requests.jpg)
+![Raw and clean CSV files](screenshots/inventory.jpg)
+![SQL statements and results](screenshots/queries.jpg)
+![Normal and invalid runs](screenshots/estimator.jpg)
+![Insufficient storage and exact fit](screenshots/limits.jpg)
+![Unit test output](screenshots/tests.jpg)
+![Git history](screenshots/commits.jpg)
+![Backup pull request](screenshots/pull-request.jpg)
+![Peer comment and merge](screenshots/review.jpg)
+![Local backup and restore verification](screenshots/recovery.jpg)
+
+</details>

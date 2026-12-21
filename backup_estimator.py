@@ -50,6 +50,9 @@ def main():
     # Only a full set of all files counts as a usable copy.
     copies = available_mb // total_mb
     print(f"Complete copies that fit: {copies}")
+    # If no copy fits, all the original space is still unused.
+    unused_mb = available_mb - copies * total_mb
+    print(f"Free space after all complete copies: {unused_mb:.2f} MB")
 
 
 if __name__ == "__main__":
