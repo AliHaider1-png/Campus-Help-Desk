@@ -1,26 +1,26 @@
 # Campus Computer Lab Help Desk
 
-**[Live website](https://alihaider1-png.github.io/Campus-Help-Desk/)** · [GitHub repository](https://github.com/AliHaider1-png/Campus-Help-Desk) · [PDF with screenshot appendix](report.pdf)
+**GitHub repository** · [AliHaider1-png/Campus-Help-Desk](https://github.com/AliHaider1-png/Campus-Help-Desk)
 
 **CS-117 · Introduction to ICT · 2K26-CS16**
 
 ## 1. Design
 
-The **Lab After Hours** screen from [Google Stitch](https://stitch.google.com/projects/14031724615602139841) uses mint on midnight blue to draw attention to **Report a problem**. Four checklists cover Wi-Fi, display, printing and login. Selecting a checklist carries the category into the form, so students only need to add the device ID, room, time and symptoms. My reports keeps summaries in the current tab for an in-person handoff. The static page sends no tickets.
+The **Lab After Hours** screen from Google Stitch uses mint on midnight blue to draw attention to **Report a problem**. Four checklists cover Wi-Fi, display, printing and login. Selecting a checklist carries the category into the form, so students only need to add the device ID, room, time and symptoms. My reports keeps summaries in the current tab for an in-person handoff. The static page sends no tickets.
 
 ## 2. HTTP requests
 
 | Successful request | Deliberate missing file |
 | --- | --- |
-| [![Network panel shows 200 for the original page and stylesheet](screenshots/network200.jpg)](screenshots/network200.jpg) | [![Network panel shows 404 for missing.png](screenshots/network404.jpg)](screenshots/network404.jpg) |
+| ![Network panel shows 200 for the original page and stylesheet](screenshots/network200.jpg) | ![Network panel shows 404 for missing.png](screenshots/network404.jpg) |
 
-Chrome recorded these requests at `http://localhost:8000/` during the original server test. The page and stylesheet returned **200 OK**. Requesting the absent `/missing.png` returned **404**. That status proves the server received the request and replied. A stopped server could not send an HTTP response. A [repeat check of the final design](screenshots/requests.jpg) returned 200 for all 12 required files and 404 only for the deliberately missing file.
+Chrome recorded these requests on localhost using port 8000 during the original server test. The page and stylesheet returned **200 OK**. Requesting the absent `/missing.png` returned **404**. That status proves the server received the request and replied. A stopped server could not send an HTTP response. A repeat check of the final design returned 200 for all 12 required files and 404 only for the deliberately missing file.
 
 ## 3. Device records
 
 The raw CSV has seven rows. Trimming the spaces around D202’s type and standardizing case produced Desktop and Active for D202, Laptop for D204 and Printer for both D203 entries. Both D203 rows refer to the same printer in Lab A. The complete record supplied the missing Repair value, so keeping it once avoided counting it twice. The six cleaned rows match SQLite, where `device_id` is the primary key.
 
-| Staff question | [SQL result](queries.sql) |
+| Staff question | Result from `queries.sql` |
 | --- | --- |
 | Which devices need repair? | D203, Printer, Lab A and D206, Desktop, Bilal |
 | How many devices have each status? | 3 Active, 2 Repair, 1 Spare |
@@ -28,7 +28,7 @@ The raw CSV has seven rows. Trimming the spaces around D202’s type and standar
 
 ## 4. Backup estimator tests
 
-The loop adds positive file sizes. Storage in MB equals GB × 1024. Transfer time for one copy equals total MB × 8 ÷ Mbps. Floor division gives the number of complete copies. Following the [review on pull request 1](https://github.com/AliHaider1-png/Campus-Help-Desk/pull/1#issuecomment-7911372602), the program also subtracts the size of all complete copies from available space.
+The loop adds positive file sizes. Storage in MB equals GB × 1024. Transfer time for one copy equals total MB × 8 ÷ Mbps. Floor division gives the number of complete copies. Following the review on pull request 1, the program also subtracts the size of all complete copies from available space.
 
 | Files in MB, storage and speed | Prediction before testing | Actual result |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ The loop adds positive file sizes. Storage in MB equals GB × 1024. Transfer tim
 - Store dated backups in approved Google Drive storage (SaaS). Use GitHub (SaaS) for code and fictional examples. Google Stitch (SaaS) supplied the design.
 - Run Linux tools on mock files inside a local virtual machine. Disable shared folders and take a clean snapshot. The staff PC and local VM need no hosted service.
 
-**Google Drive sharing test.** I uploaded a [copy of the fictional devices_clean.csv](screenshots/drive-file.jpg) and set “Anyone with the link” to [Viewer](screenshots/drive-viewer.jpg). A signed-out request returned 401 before sharing and 200 while the preview was available. I removed link access and verified [Restricted](screenshots/drive-restricted.jpg). The same request returned 401 again. Only the owner retained access to the Drive copy. A separate local restore recovered all six devices.
+**Google Drive sharing test.** I uploaded a copy of the fictional `devices_clean.csv` and set “Anyone with the link” to **Viewer**. A signed-out request returned 401 before sharing and 200 while the preview was available. I removed link access and verified **Restricted**. The same request returned 401 again. Only the owner retained access to the Drive copy. A separate local restore recovered all six devices.
 
 | Risk | Control |
 | --- | --- |
@@ -57,7 +57,7 @@ The original database opened but contained no tables. Importing the cleaned CSV 
 
 ## Screenshot appendix
 
-[Full-size evidence in the PDF](report.pdf) · [Original images](screenshots/)
+The screenshot appendix appears on pages 3 to 10 of `report.pdf`. The original images are in the `screenshots` folder.
 
 <details>
 <summary>View the design, browser tests, database, Python output, Git history and recovery check</summary>
