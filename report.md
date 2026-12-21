@@ -43,7 +43,7 @@ The loop adds positive file sizes. Storage in MB equals GB × 1024. Transfer tim
 - Store dated backups in approved Google Drive storage (SaaS). Use GitHub (SaaS) for code and fictional examples. Google Stitch (SaaS) supplied the design.
 - Run Linux tools on mock files inside a local virtual machine. Disable shared folders and take a clean snapshot. The staff PC and local VM need no hosted service.
 
-**Offline sharing walkthrough** — Keep general access restricted. Grant one approved account Viewer access to `devices_clean.csv`. Verify read-only access. Remove the account and verify that reopening the file fails. No live permissions changed. A local restore test recovered all six devices.
+**Google Drive sharing test.** I uploaded a [copy of the fictional devices_clean.csv](screenshots/drive-file.jpg) and set “Anyone with the link” to [Viewer](screenshots/drive-viewer.jpg). A signed-out request returned 401 before sharing and 200 while the preview was available. I removed link access and verified [Restricted](screenshots/drive-restricted.jpg). The same request returned 401 again. Only the owner retained access to the Drive copy. A separate local restore recovered all six devices.
 
 | Risk | Control |
 | --- | --- |
@@ -84,3 +84,14 @@ The original database opened but contained no tables. Importing the cleaned CSV 
 ![Local backup and restore verification](screenshots/recovery.jpg)
 
 </details>
+
+### Google Drive sharing test
+
+The uploaded CSV contains the six fictional device records. The sharing screenshots show the permission controls without exposing the owner's email address.
+
+![Google Drive preview of devices_clean.csv](screenshots/drive-file.jpg)
+
+| Temporary view-only access | After removing link access |
+| --- | --- |
+| ![Anyone with the link can view, with Viewer selected](screenshots/drive-viewer.jpg) | ![Restricted access after the test](screenshots/drive-restricted.jpg) |
+| The signed-out request returned 200 and opened the preview. | The same request returned 401, as it did before sharing. |

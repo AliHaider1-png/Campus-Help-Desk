@@ -48,7 +48,11 @@ Enter `3`, then `100`, `150` and `250` MB, followed by `1` GB and `20` Mbps. The
 
 The extra feature on [feature/backup-copies](https://github.com/AliHaider1-png/Campus-Help-Desk/tree/feature/backup-copies) divides available MB by the size of one set and rounds down. In this example, two complete copies fit. One copy takes 200 seconds and leaves 524 MB. Following the [peer suggestion](https://github.com/AliHaider1-png/Campus-Help-Desk/pull/1#issuecomment-7911372602), the estimator now also shows that two copies leave 24 MB. It estimates capacity without copying files.
 
-Run `python -m unittest -v` to check the normal, invalid, insufficient-space, exact-fit and repeated-retry cases. The screenshot appendix includes actual output from running the estimator with scripted fictional inputs. Its SQL and CSV views display the files and results in a local browser viewer. The cloud exercise is an offline walkthrough. A separate local SQLite restore was verified.
+Run `python -m unittest -v` to check the normal, invalid, insufficient-space, exact-fit and repeated-retry cases. The screenshot appendix includes actual output from running the estimator with scripted fictional inputs. Its SQL and CSV views display the files and results in a local browser viewer.
+
+## Google Drive sharing and recovery
+
+The test used a [Drive copy of the fictional CSV](screenshots/drive-file.jpg). The file started private. With [Viewer access](screenshots/drive-viewer.jpg) enabled for anyone with the link, a signed-out request opened the preview. After link access was removed, the same request returned 401 and [Drive showed Restricted](screenshots/drive-restricted.jpg). Only the owner retains access to the Drive copy. The lab report shows the sharing test on page 10 and a separate local SQLite restore on page 9.
 
 ## Demonstration and viva
 
