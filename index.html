@@ -1,86 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Help Desk</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:,">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b19">
+  <title>Lab After Hours — Campus Help Desk</title>
+  <link rel="icon" href="assets/terminal.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="help.js" defer></script>
 </head>
-<body id="home">
-<header>
-    <a class="brand" href="#home">
-        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M3 17v-2a13 13 0 0 1 26 0v7q0 6-7 6h-6M3 15h5v9H5q-2 0-2-2zm26 0h-5v9h4"
-                  fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-        Campus Help Desk
-    </a>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Common issues</a>
-        <a href="#report">Report an issue</a>
-    </nav>
-</header>
-<main>
-    <section class="hero">
-        <div>
-            <h1>How can we help you?</h1>
-            <p>Get help with equipment, software and Wi-Fi in the campus computer labs.</p>
-            <a href="#report" class="btn">Report a problem &nbsp; &darr;</a>
+<body id="top">
+  <!-- Adapted from the Lab After Hours screen in Google Stitch. -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/terminal.svg" alt="">Campus Help Desk</a>
+      <nav aria-label="Main">
+        <a href="#quick-fixes">Quick fixes</a>
+        <a href="#how-to-report">How to report</a>
+      </nav>
+      <button class="outline" id="open-my-reports-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3h1zm8 0v6h5M9 13h6m-6 4h5"/></svg>
+        My reports <span id="count" hidden></span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="intro">
+        <div class="label support">Computer lab support</div>
+        <h1 id="headline">Tech trouble?<br><span>We’ve got you.</span></h1>
+        <p>Try a quick fix at your desk or prepare a report to show the lab assistant.</p>
+        <div class="actions">
+          <button class="primary" id="open-report-modal-btn">Report a problem
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </button>
+          <a href="#how-to-report">How it works</a>
         </div>
-        <svg class="computer" viewBox="0 0 340 210" fill="none" stroke-width="4"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <ellipse cx="169" cy="190" rx="150" ry="10" fill="#092c49" opacity=".5"/>
-            <path d="M122 140h51l6 36h-63z" fill="#9fbdd2"/>
-            <path d="M100 180h95" stroke="#d6e7fa" stroke-width="9"/>
-            <rect x="30" y="25" width="235" height="128" rx="12" fill="#d6e7fa"/>
-            <rect x="39" y="34" width="217" height="98" rx="5" fill="#092941"/>
-            <circle cx="147" cy="142" r="4" fill="#507b9c"/>
-            <path d="m64 65 12 10-12 10m24 0h22" stroke="#5eead4"/>
-            <path d="M65 105h66m14 0h21" stroke="#6b92b6"/>
-            <path d="M214 14h81q15 0 15 15v43q0 15-15 15h-41l-25 21V87h-15q-15 0-15-15V29q0-15 15-15Z" fill="#5eead4" stroke="#104562"/>
-            <path d="m234 50 13 13 27-28" stroke="#0a3f50" stroke-width="7"/>
-            <path d="M237 186h41v-51h-41zM278 144h6q22 0 11 19-4 6-17 6" fill="#287b98" stroke="#85cec9"/>
-            <path d="M249 155h16" stroke="#cbffef"/>
-        </svg>
+      </div>
+      <div class="art"><img src="assets/lab.jpg" alt="Miniature computer lab with rows of glowing monitors" fetchpriority="high"></div>
     </section>
-    <section id="services">
-        <h2>Common issues</h2>
-        <div class="cards">
-            <div class="card">
-                <span>01</span>
-                <h3>Hardware</h3>
-                <p>Tell us which part stopped working, such as a keyboard, screen or printer.</p>
-            </div>
-            <div class="card">
-                <span>02</span>
-                <h3>Software</h3>
-                <p>Name the app and include the exact error message if you see one.</p>
-            </div>
-            <div class="card">
-                <span>03</span>
-                <h3>Network</h3>
-                <p>Say whether you used Wi-Fi or a cable and if nearby computers can connect.</p>
-            </div>
-        </div>
+
+    <section id="quick-fixes" class="wrap" aria-labelledby="fixes-heading">
+      <h2 id="fixes-heading">Quick fixes</h2>
+      <p>Choose a problem for a short checklist.</p>
+      <div class="tiles">
+        <button data-quickfix="Wi-Fi">
+          <img src="assets/wifi.jpg" alt="">
+          <strong>Wi-Fi</strong><span>Connection keeps dropping</span>
+        </button>
+        <button data-quickfix="Display">
+          <img src="assets/display.jpg" alt="">
+          <strong>Display</strong><span>Screen is blank or blurry</span>
+        </button>
+        <button data-quickfix="Printing">
+          <img src="assets/printing.png" alt="">
+          <strong>Printing</strong><span>Print job is stuck in the queue</span>
+        </button>
+        <button data-quickfix="Login">
+          <img src="assets/login.jpg" alt="">
+          <strong>Login</strong><span>Can’t sign in to a workstation</span>
+        </button>
+      </div>
     </section>
-    <section id="report">
-        <h2>How to report a problem</h2>
-        <ol>
-            <li>Find the device ID on its label and note the lab name.</li>
-            <li>Describe what you tried, what happened and when.</li>
-            <li>Show the report to the lab assistant or prepare an email using the template below.</li>
+
+    <section id="how-to-report" aria-labelledby="guide">
+      <div class="wrap">
+        <h2 id="guide">How to report</h2>
+        <p>Give the lab assistant enough detail to find and check the device.</p>
+        <ol class="steps">
+          <li><span class="label">01 / Device ID</span>
+            <h3>Find your device ID</h3>
+            <p>Read the sticker on the device and note the room, for example, printer D203 in Lab A.</p></li>
+          <li><span class="label">02 / Describe</span>
+            <h3>Describe the issue</h3>
+            <p>Select <button class="inline" id="report-again">Report a problem</button>. Include the time, what you tried and what happened.</p></li>
+          <li><span class="label">03 / Handoff</span>
+            <h3>Show the lab assistant</h3>
+            <p>Open My reports and show the summary at the desk. Reports stay in this tab until you close it.</p></li>
         </ol>
-        <blockquote>Lab A, printer D203. At 10:15 am I sent a test page. The printer displayed
-        &ldquo;Paper jam&rdquo; and nothing printed.</blockquote>
-        <p>Leave out passwords and personal information.</p>
-        <a href="mailto:helpdesk@example.com?subject=Lab%20issue%20-%20device%20ID&amp;body=Lab%20and%20device%20ID%3A%20%0D%0ATime%3A%20%0D%0AWhat%20I%20tried%3A%20%0D%0AWhat%20happened%3A%20" class="btn">Open email template &nbsp; &nearr;</a>
-        <p class="note">This demo uses helpdesk@example.com. Replace it with your campus support address before sending.</p>
+      </div>
     </section>
-</main>
-<footer>
-    <p>Campus Help Desk &nbsp; &middot; &nbsp; CS-117 ICT Lab</p>
-</footer>
+  </main>
+  <footer class="wrap">
+    <span>Campus Help Desk &nbsp;·&nbsp; CS-117 ICT Lab</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog id="quickfix-modal" aria-labelledby="qf-title">
+    <button class="close" aria-label="Close quick fix">×</button>
+    <div class="label">Quick fixes</div>
+    <h2 id="qf-title"></h2>
+    <ol id="qf-steps"></ol>
+    <button class="primary" id="qf-report-btn">Report this problem ↗</button>
+  </dialog>
+  <dialog id="report-modal" aria-labelledby="form-title">
+    <button class="close" aria-label="Close report form">×</button>
+    <h2 id="form-title">Report a problem</h2>
+    <p>Use fictional details only. Leave out passwords and personal information.</p>
+    <form id="report-form">
+      <div class="pair">
+        <label>Device ID<input name="device" placeholder="D203" required maxlength="24" pattern="[a-zA-Z0-9][a-zA-Z0-9\-]{0,23}" title="Use letters, numbers or hyphens. Start with a letter or number."></label>
+        <label>Room<input name="room" placeholder="Lab A" maxlength="40" required></label>
+      </div>
+      <label>Issue type
+        <select name="category" required>
+          <option value="">Choose a category</option>
+          <option>Wi-Fi</option><option>Display</option><option>Printing</option>
+          <option>Login</option><option>Software</option><option>Other hardware</option><option>Other</option>
+        </select>
+      </label>
+      <label>What happened and when?
+        <textarea name="notes" rows="3" maxlength="500" required placeholder="At 10:15 I sent a test page. The printer showed “Paper jam” and nothing printed."></textarea>
+      </label>
+      <button type="submit" class="primary">Prepare report →</button>
+    </form>
+  </dialog>
+  <dialog id="my-reports-modal" aria-labelledby="list-title">
+    <button class="close" aria-label="Close my reports">×</button>
+    <h2 id="list-title">My reports</h2>
+    <p id="hint"></p>
+    <div id="my-reports-list"></div>
+    <button class="primary" id="new-report">New report ↗</button>
+  </dialog>
 </body>
 </html>
