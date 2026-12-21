@@ -47,6 +47,10 @@ def main():
     else:
         print(f"Backup does not fit. Extra space needed: {total_mb - available_mb:.2f} MB")
 
+    # Only a full set of all files counts as a usable copy.
+    copies = available_mb // total_mb
+    print(f"Complete copies that fit: {copies}")
+
 
 if __name__ == "__main__":
     main()
